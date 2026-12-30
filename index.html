@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>格拉纳达全城语音导览</title>
+<meta name="claude:search" content="格拉纳达（Granada）全城的中文语音导览。22 个地方，走到哪里点哪里，讲清楚这是哪里、谁、发生了什么。带地图、定位、文字和来源。">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="格城导览"><meta name="theme-color" content="#8a1f3d">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0e0a);--ink:light-dark(#21130e,#fbeee6);--sub:light-dark(#6b5148,#cbb0a4);--line:light-dark(#ead9d0,#4a2c22);--wall:light-dark(#a63c22,#7c2a17);--soft:light-dark(#fbefe8,#2b1711);--tile:light-dark(#0b5c8a,#58b7e6);--ontile:light-dark(#fff,#06202e);--gold:#f2b632;--tabs:calc(58px + env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tabs) + 84px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0}[hidden]{display:none!important}
+.v{max-width:760px;margin:auto}
+/* 首页 */
+.top{position:relative;color:#fff;background:#7c2a17;min-height:232px;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(20px + env(safe-area-inset-top)) 16px 18px;overflow:hidden}
+.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(#3a120800 20%,#3a1208e6)}
+.top>div{position:relative;z-index:1}
+h1{font-size:30px;line-height:1.2;font-weight:800}.top p{font-size:16px;margin-top:4px}
+.pad{padding:0 16px}
+.big{display:block;width:100%;min-height:72px;border-radius:16px;background:var(--wall);color:#fff;font-size:21px;font-weight:800;line-height:1.35;padding:12px 18px;margin-top:16px}
+.big small{display:block;font-size:15px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two button{min-height:56px;border-radius:14px;border:2px solid var(--wall);color:light-dark(#8c2f19,#ffb59e);font-weight:700;text-align:center;padding:6px}
+h2{font-size:21px;line-height:1.3;font-weight:800;margin-top:28px}
+.ppl{list-style:none;padding:0;margin-top:6px}.ppl li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ppl img{width:62px;height:62px;border-radius:50%;object-fit:cover}.ppl b{display:block;font-size:18px;line-height:1.35}.ppl span{font-size:16px;line-height:1.5;display:block}
+.ch{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}.ch b{font-size:18px;line-height:1.4}.ch small{color:var(--sub);font-size:15px}.ch span{grid-column:1/-1;font-size:16px;line-height:1.5}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details ul{padding:0 0 14px 20px}details li{margin-bottom:8px;font-size:16px;line-height:1.55}details p{padding-bottom:14px;font-size:16px}details a{color:var(--tile);overflow-wrap:anywhere}
+.fold{margin-top:28px}.txtb{color:var(--tile);font-weight:700;min-height:48px}
+#dl{background:var(--tile);color:var(--ontile);padding:14px 16px;display:grid;gap:8px}#dl b{font-size:19px;line-height:1.35}#dl p{font-size:16px;line-height:1.5}
+#save{min-height:56px;border-radius:14px;background:#fff;color:#0b3d5c;font-weight:800;font-size:18px;padding:0 14px;width:100%;text-align:center}
+#dl i{display:block;height:8px;border-radius:4px;background:#ffffff40;overflow:hidden}#dl i u{display:block;height:100%;width:0;background:#fff}
+#dl.ok{padding:10px 16px}#dl.ok b{font-size:16px}#dl.ok #save,#dl.ok i{display:none}
+/* 一览 */
+.head{padding:calc(16px + env(safe-area-inset-top)) 16px 0}.head h2{margin:0;font-size:25px}.head p{color:var(--sub);font-size:16px;margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:14px 16px 0;border:2px solid var(--wall);border-radius:14px;overflow:hidden}
+.seg button{min-height:50px;text-align:center;font-weight:700}.seg [aria-pressed=true]{background:var(--wall);color:#fff}
+.part{padding:0 16px}.part h3{font-size:19px;margin-top:24px;line-height:1.4}.part>p{color:var(--sub);font-size:16px}
+.row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;width:100%;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.row i{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:50%;background:var(--wall);color:#fff;display:grid;place-items:center;font-size:15px}.row.done i{background:var(--line);color:var(--sub)}
+.row b{display:block;font-size:18px;line-height:1.35}.row span span{display:block;font-size:16px;line-height:1.5}.row small{color:var(--sub);font-size:14px;line-height:1.5}.row.on b{color:var(--tile)}
+.sub{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:calc(100% - 48px);margin:0 0 12px 48px;min-height:48px;padding:6px 12px;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.4}
+.k{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:6px;margin-right:6px;white-space:nowrap;background:#1d6b45;color:#fff}.k.leg{background:#6a4a9c}.k.mix{background:#8a5a00}
+/* 地图 */
+#v-map{max-width:none;background:var(--wall);display:flex;flex-direction:column;height:calc(100dvh - var(--tabs));padding-top:env(safe-area-inset-top)}
+#svg{display:block;width:100%;flex:1;min-height:180px}.mini-on #v-map{height:calc(100dvh - var(--tabs) - 66px)}
+.views{display:flex;gap:6px;padding:10px 12px 8px;overflow-x:auto;flex:none}
+.views button{flex:none;min-height:46px;padding:0 14px;border-radius:23px;color:#fff;border:1.5px solid #ffffff80;font-size:16px}.views button[aria-pressed=true]{background:#fff;color:#7c2a17;font-weight:700}
+#gps[aria-pressed=true]{background:#0b5c8a!important;color:#fff!important;border-color:#fff}
+.hint{color:#fff;font-size:15px;padding:0 14px 8px;flex:none}.hint u{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin:0 4px 0 8px}
+#near{padding:0 14px 8px;color:#fff;font-size:16px;line-height:1.5;flex:none}#near:empty{display:none}#near p{margin:0 0 8px}
+#near div{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px}#near button{flex:none;min-height:48px;padding:6px 14px;border-radius:12px;background:#fff;color:#5a1a0b;font-weight:700;display:flex;align-items:center;gap:10px}#near small{font-weight:400;font-size:14px}
+.ground{fill:#c4603f}.garden{fill:#4f8a54}.water{fill:#6fd3dd}.ruin{fill:#b3522f}.bld{fill:#e6b79c}.pal{fill:#fff3e6;stroke:#7c2a17;stroke-width:.5}.wall{fill:none;stroke:#fbdcc6;stroke-width:1.6}.way{fill:none;stroke:#dc9474;stroke-width:1.1}.step{fill:none;stroke:#dc9474;stroke-width:2;stroke-dasharray:1.2 1.2}
+.route{fill:none;stroke:#fff;stroke-linecap:round;opacity:.85}.lead{stroke:#5a1a0b;fill:none}
+.pin{cursor:pointer}.pin circle{fill:#fff;stroke:#5a1a0b}.pin text{font-weight:800;text-anchor:middle;fill:#5a1a0b}.pin.done circle{fill:#f3cdb8}.pin.on circle{fill:#0b5c8a;stroke:#fff}.pin.on text{fill:#fff}
+.lab{fill:#fff;font-weight:700;paint-order:stroke;stroke:#7c2a17;stroke-linejoin:round;text-anchor:middle}
+/* 一站的文字 */
+.back{min-height:48px;font-weight:700;color:var(--tile);padding:0 16px;margin-top:env(safe-area-inset-top)}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--soft)}.pics figure{flex:none;width:93%;margin:0;scroll-snap-align:start;position:relative}.pics figure:only-child{width:100%}
+.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}figcaption{position:absolute;left:0;bottom:0;background:#000000b8;color:#fff;font-size:14px;padding:2px 10px}
+#v-stop h2.n{font-size:28px;margin-top:14px}.es{color:var(--sub);font-size:15px}.one{font-size:18px;margin-top:4px}
+.go{display:grid;gap:10px;margin-top:14px}.go button{min-height:58px;border-radius:14px;padding:8px 16px;font-weight:700;font-size:18px;line-height:1.35;background:var(--wall);color:#fff}.go button.st{background:var(--soft);color:var(--ink);border:2px solid var(--gold)}.go small{display:block;font-weight:400;font-size:15px}
+.key{border-left:4px solid var(--wall);padding:2px 0 2px 14px;margin-top:20px;font-size:18px;font-weight:700;line-height:1.55}
+.look{list-style:none;padding:0;margin-top:4px}.look li{padding:10px 0;border-bottom:1px solid var(--line)}.look b{display:block}
+.txt span{display:block;padding:5px 8px;margin:0 -8px;border-radius:8px;cursor:pointer}.txt .now{background:var(--tile);color:var(--ontile)}
+/* 正在听 */
+#story{position:fixed;inset:0 0 var(--tabs);z-index:5;background:#140a07;color:#fff;display:flex;flex-direction:column}
+#pic{flex:1;min-height:0;position:relative;overflow:hidden}#pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}#pic img.on{opacity:1}#pic img.mv{animation:mv var(--d,16s) linear both}
+@keyframes mv{from{transform:scale(1.03)}to{transform:scale(1.2)}}
+#pic::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#140a0700,#140a07);pointer-events:none}
+.pt{position:absolute;top:calc(12px + env(safe-area-inset-top));z-index:2;min-height:46px;padding:0 16px;border-radius:23px;background:#140a07cc;color:#fff;font-weight:700}#x{left:12px}#more{right:12px}
+#cap{position:absolute;right:12px;bottom:6px;left:12px;z-index:2;font-size:13px;text-align:right;color:#ffffffd0;text-shadow:0 1px 3px #000}
+#sub{font-size:22px;line-height:1.5;font-weight:600;padding:8px 20px 10px;height:9.6em;max-width:760px;width:100%;margin:0 auto;flex:none;overflow-y:auto}
+#sub.end{height:auto;max-height:62%}#sub h2{margin:0;font-size:23px}#sub p{font-size:16px;font-weight:400;margin-top:2px}
+#sub button{display:block;width:100%;margin-top:10px;min-height:56px;padding:8px 16px;border-radius:14px;background:var(--wall);color:#fff;font-size:18px;font-weight:700;line-height:1.35}#sub button.st{background:var(--gold);color:#2b1a00}#sub button small{display:block;font-size:14px;font-weight:400}
+#ctl{flex:none;max-width:760px;width:100%;margin:auto;padding:6px 14px 8px;border-top:1px solid #ffffff22}
+#ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#seek{width:100%;height:28px;margin:0;accent-color:#58b7e6}
+.ctl{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:4px}.ctl button{min-height:50px;font-weight:700;font-size:15px;text-align:center}#pp{background:#58b7e6;color:#06202e;border-radius:25px;font-size:17px}
+#msg{font-size:14px;color:#ffd9a0}#msg:empty{display:none}
+/* 底部 */
+#mini{position:fixed;z-index:4;left:8px;right:8px;bottom:calc(var(--tabs) + 8px);max-width:744px;margin:auto;display:grid;grid-template-columns:1fr auto;align-items:center;background:#140a07;color:#fff;border-radius:14px;box-shadow:0 4px 18px #0005;overflow:hidden}
+#mini button{min-height:54px;padding:4px 14px}#mt{font-size:15px;line-height:1.35}#mt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mp{font-weight:800;background:#58b7e6;color:#06202e;min-width:76px;text-align:center}
+#tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;height:var(--tabs);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center}
+#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--sub);line-height:1.3}#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#tabs [aria-current=page]{color:light-dark(#a63c22,#ff9d82)}
+@media(max-height:720px){#sub{font-size:20px;height:8em}}
+@media(max-height:520px){#story{flex-direction:row}#pic{flex:1.1}#story>div:last-child{flex:1;display:flex;flex-direction:column;overflow:auto}#sub{height:auto;flex:1;max-height:none}#sub.end{max-height:none}#pic::after{display:none}:root{--tabs:46px}#tabs svg{display:none}}
+@media(prefers-reduced-motion:reduce){#pic img.mv{animation:none}#pic img{transition:none}}
+:root{--wall:light-dark(#8a1f3d,#6d1730)}.top{background:#6d1730}.top::after{background:linear-gradient(#2a071200 20%,#2a0712e6)}#story{background:#12080b}.two button{color:light-dark(#7a1b36,#ffb5c6)}#tabs [aria-current=page]{color:light-dark(#8a1f3d,#ff9db4)}
+#near button{color:#4d0f22}.views button[aria-pressed=true]{color:#6d1730}
+#svg{background:#efe3d0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#base path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#base .green{fill:#bcd3a0}#base .water,#base .river{fill:#7dbbd6;stroke:#7dbbd6}#base .river{fill:none;stroke-width:4}#base .bld{fill:#dcc6a8}#base .pal{fill:#c98a5e}
+#base .small{stroke:#fff;stroke-width:1;opacity:.75}#base .steps{stroke:#c9a98a;stroke-width:1.6;stroke-dasharray:2 2}#base .mid{stroke:#fff;stroke-width:2.4}#base .big{stroke:#ffd98a;stroke-width:4}
+.close #base .small{stroke-width:2.2;opacity:1}.close #base .mid{stroke-width:7}.close #base .big{stroke-width:10}.close #base .steps{stroke-width:3}
+.pin{cursor:pointer}.pin circle{fill:#8a1f3d;stroke:#fff}.pin text{font-weight:800;text-anchor:middle;fill:#fff}
+.pin.done circle{fill:#b98a96}.pin.on circle{fill:#0b5c8a}.pin.many circle{fill:#fff;stroke:#8a1f3d}.pin.many text{fill:#8a1f3d}.pin.alh circle{fill:#a63c22}
+.lab{fill:#4d0f22;font-weight:700;paint-order:stroke;stroke:#fff;stroke-linejoin:round;text-anchor:middle}.st{fill:#7a5c45;font-weight:600;paint-order:stroke;stroke:#efe3d0;stroke-linejoin:round;text-anchor:middle}
+#mapbox{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}#zoom button{width:46px;height:46px;border-radius:12px;background:#fff;color:#4d0f22;font-size:26px;line-height:1;font-weight:700;box-shadow:0 1px 5px #0005}
+.lead{stroke:#4d0f22;fill:none}#zoom button{padding:0;text-align:center}
+
+.city{display:block;margin-top:28px;padding:14px 16px;border-radius:14px;background:var(--tile);color:var(--ontile);text-decoration:none}.city b,.city span{display:block}.city span{font-size:16px}
+</style></head><body>
+<div class="v" id="v-home"></div>
+<section id="dl" role="status" hidden><b id="dt">正在检查手机里存了多少</b><p id="dp"></p><i><u id="du"></u></i><button id="save">全部下载到手机</button></section>
+<div class="v" id="v-list" hidden></div>
+<section class="v" id="v-map" aria-label="地图" hidden><div class="views" id="views"></div><div id="near" role="status"></div><div id="mapbox"><svg id="svg" role="group" aria-label="格拉纳达地图"><g id="base"></g><g id="over"></g></svg><div id="zoom"><button id="zi" aria-label="放大">＋</button><button id="zo" aria-label="缩小">－</button></div></div></section>
+<div class="v" id="v-stop" hidden></div>
+<div id="story" role="dialog" aria-label="正在听" hidden><div id="pic"><img id="p0" alt=""><img id="p1" alt=""><button id="x" class="pt">返回</button><button id="more" class="pt">文字和看点</button><span id="cap"></span></div><div><div id="sub"></div><div id="ctl"><div id="ttl"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><div class="ctl"><button id="b15">退 15 秒</button><button id="prev">上一站</button><button id="pp">播放</button><button id="nxt">下一站</button><button id="spd">1 倍</button></div><div id="msg" role="status"></div></div></div></div>
+<div id="mini" hidden><button id="mt"></button><button id="mp">播放</button></div>
+<nav id="tabs" aria-label="主要页面"><button data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>首页</button><button data-t="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>地图</button><button data-t="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>一览</button></nav>
+<audio id="au" preload="auto"></audio>
+<script src="map.js"></script><script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=DATA.stops,XT=DATA.stories,au=$('au'),blobs={},mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),mins=t=>`约 ${Math.max(1,Math.round(t/60))} 分钟`;
+let st={};try{st=JSON.parse(localStorage.getItem('gra2')||'{}')}catch{}
+st.done=st.done||{};let cur=Math.max(0,S.findIndex(s=>s.id===st.cur)),tale=!!(st.tale&&S[cur].s!=null),rate=st.rate||1,view='',page='',seg=0,from='home';
+const W=DATA.site,quiet=!!DATA.quiet,len=t=>quiet?'':mm(t.a.dur);
+const T=()=>tale?XT[S[cur].s]:S[cur],key=()=>T().a.f,doneKey=()=>(tale?'x_':'')+S[cur].id;
+const keep=()=>{st.cur=S[cur].id;st.tale=tale;st.rate=rate;try{localStorage.setItem('gra2',JSON.stringify(st))}catch{}};
+const badge=k=>`<span class="k${k=='真事'?'':k.includes('＋')?' mix':' leg'}">${esc(k)}</span>`;
+const N=S.map((s,i)=>({s,i,p:MAP.pins[s.id]})).filter(o=>o.p),svg=$('svg');
+const V={all:['全城',N.map(o=>o.s.id)],mid:['市中心','catedral capilla alcaiceria birrambla corral madraza plazanueva realejo'.split(' ')],old:['河边和老城','plazanueva darro banuelo tristes albaicin sannicolas'.split(' ')],hill:['山上','tristes sacromonte abadia sanmiguel sannicolas'.split(' ')],far:['北边','sanjeronimo sanjuan hospitalreal cartuja'.split(' ')]};
+$('base').innerHTML=['green','water','river','bld','pal','steps','small','mid','big'].map(k=>`<path class="${k}" d="${MAP[k]}"/>`).join('');
+let X=MAP.w/2,Y=MAP.h/2,R=6,B={width:390,height:360};
+const vbox=()=>svg.setAttribute('viewBox',`${X-B.width*R/2} ${Y-B.height*R/2} ${B.width*R} ${B.height*R}`),lim=()=>{R=Math.min(14,Math.max(.35,R));X=Math.min(MAP.w,Math.max(0,X));Y=Math.min(MAP.h,Math.max(0,Y))};
+function fit(ids,most=.9){const P=ids.map(k=>MAP.pins[k]),a=P.map(p=>p[0]),b=P.map(p=>p[1]),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...b),y1=Math.max(...b);X=(x0+x1)/2;Y=(y0+y1)/2;R=Math.max((x1-x0)/(B.width-90),(y1-y0)/(B.height-90),most);draw(view)}
+function look(i){const p=MAP.pins[S[i].id];if(!p){view='all';return fit(V.all[1])}view='';X=p[0];Y=p[1];R=Math.min(R,1.5);draw(view)}
+function draw(v){view=v;const b=svg.getBoundingClientRect();if(b.width)B={width:b.width,height:b.height};lim();const r=R;svg.classList.toggle('close',r<1.7);
+ let g='',lab='';const O=N.map(o=>({...o,q:o.p,p:[...o.p]})),D=(a,c)=>Math.hypot(a.q[0]-c.q[0],a.q[1]-c.q[1])/r;
+ // 挤在一起的 3 站以上合成一个圈，点一下就放大
+ const id=O.map((_,k)=>k),root=k=>id[k]==k?k:root(id[k]);for(let i=0;i<O.length;i++)for(let j=0;j<i;j++)if(D(O[i],O[j])<20)id[root(i)]=root(j);
+ const G={};O.forEach((o,k)=>(G[root(k)]=G[root(k)]||[]).push(o));const one=[],many=[];Object.values(G).forEach(q=>q.length>2&&r>.9?many.push(q):one.push(...q));
+ const C=many.map(q=>({q,x:q.reduce((a,o)=>a+o.q[0],0)/q.length,y:q.reduce((a,o)=>a+o.q[1],0)/q.length}));
+ const T=[...one.map(o=>({p:o.p,w:17})),...C.map(c=>({p:[c.x,c.y],w:26,c}))];
+ for(let k=0;k<60;k++)for(let i=0;i<T.length;i++)for(let j=0;j<i;j++){const a=T[i].p,c=T[j].p,m=(T[i].w+T[j].w)*r,dx=a[0]-c[0]||.01,dy=a[1]-c[1],d=Math.hypot(dx,dy);if(d<m){const f=(m-d)/d/2;a[0]+=dx*f;a[1]+=dy*f;c[0]-=dx*f;c[1]-=dy*f}}
+ for(const t of T)if(t.c)[t.c.x,t.c.y]=t.p;
+ for(const [t,x,y] of MAP.names){const area=/区$/.test(t);if(area?r>1.2&&r<6:r<3.2)g+=`<text class="st" x="${x}" y="${y}" font-size="${(area?15:12)*r}" stroke-width="${3*r}">${t}</text>`}
+ g+=one.filter(o=>Math.hypot(o.p[0]-o.q[0],o.p[1]-o.q[1])>8*r).map(o=>`<path class="lead" stroke-width="${1.6*r}" d="M${o.q.join(' ')}L${o.p.join(' ')}"/><circle cx="${o.q[0]}" cy="${o.q[1]}" r="${2.6*r}" fill="#4d0f22"/>`).join('');
+ const [ax,ay]=MAP.alh;g+=`<g class="pin alh" data-alh="1" role="link" tabindex="0" aria-label="打开阿尔罕布拉宫的导览"><rect x="${ax-46*r}" y="${ay-17*r}" width="${92*r}" height="${34*r}" rx="${17*r}" fill="#a63c22" stroke="#fff" stroke-width="${1.6*r}"/><text x="${ax}" y="${ay+4.5*r}" font-size="${13*r}">阿尔罕布拉宫</text></g>`;
+ if(me){const n=near.n;if(n&&n.d>40&&n.d<6000)g+=`<path d="M${me.x} ${me.y}L${n.p.join(' ')}" stroke="#1a73e8" stroke-width="${3*r}" stroke-dasharray="${2*r} ${6*r}" stroke-linecap="round" fill="none"/>`}
+ // 站名：放得下才写
+ const used=one.map(o=>[o.p[0]-15*r,o.p[1]-15*r,30*r,30*r]).concat(C.map(c=>[c.x-24*r,c.y-24*r,48*r,48*r]),[[ax-46*r,ay-17*r,92*r,34*r]]),hit=a=>used.some(b=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]);
+ if(r<5)for(const o of [...one].sort((a,b)=>(b.i==cur)-(a.i==cur))){const f=(o.i==cur?15:13)*r,w=o.s.zh.length*f;for(const [lx,ly] of [[o.p[0],o.p[1]+16*r+f],[o.p[0],o.p[1]-19*r],[o.p[0]+18*r+w/2,o.p[1]+f*.36],[o.p[0]-18*r-w/2,o.p[1]+f*.36]]){const q=[lx-w/2,ly-f,w,f*1.2];if(!hit(q)){used.push(q);lab+=`<text class="lab" x="${lx}" y="${ly}" font-size="${f}" stroke-width="${3.5*r}">${esc(o.s.zh)}</text>`;break}}}
+ g+=lab+one.sort((a,b)=>(a.i==cur)-(b.i==cur)).map(o=>`<g class="pin${st.done[o.s.id]?' done':''}${o.i==cur?' on':''}" data-i="${o.i}" role="button" tabindex="0" aria-label="${o.i} ${esc(o.s.zh)}"><circle cx="${o.p[0]}" cy="${o.p[1]}" r="${20*r}" style="fill:transparent;stroke:none"/><circle cx="${o.p[0]}" cy="${o.p[1]}" r="${(o.i==cur?17:14)*r}" stroke-width="${2*r}"/><text x="${o.p[0]}" y="${o.p[1]+5.4*r}" font-size="${15*r}">${o.i}</text></g>`).join('');
+ g+=C.map(c=>`<g class="pin many${c.q.some(o=>o.i==cur)?' on':''}" data-many="${c.q.map(o=>o.s.id).join()}" role="button" tabindex="0" aria-label="放大，这里有 ${c.q.length} 站"><circle cx="${c.x}" cy="${c.y}" r="${23*r}" stroke-width="${3*r}"/><text x="${c.x}" y="${c.y+5*r}" font-size="${14*r}">${c.q.length} 站</text></g>`).join('')+dot(r);
+ vbox();$('over').innerHTML=g;for(const b of $('views').querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v==v)}
+// 手指拖动、双指放大、滚轮
+const ptr=new Map();let moved=false,pin0=null;
+svg.addEventListener('pointerdown',e=>{if(!ptr.size)moved=false;ptr.set(e.pointerId,[e.clientX,e.clientY]);pin0=null});
+svg.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(ptr.size==1){if(!moved&&Math.hypot(n[0]-o[0],n[1]-o[1])<8)return;if(!moved){moved=true;follow=false;try{svg.setPointerCapture(e.pointerId)}catch{}}X-=(n[0]-o[0])*R;Y-=(n[1]-o[1])*R;ptr.set(e.pointerId,n);lim();vbox()}
+ else{ptr.set(e.pointerId,n);const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];moved=true;follow=false;if(pin0){zoom(pin0.d/d,m[0],m[1],1);X-=(m[0]-pin0.m[0])*R;Y-=(m[1]-pin0.m[1])*R;lim();vbox()}pin0={d,m}}});
+const up=e=>{if(!ptr.delete(e.pointerId))return;pin0=null;if(!ptr.size&&moved){draw('');setTimeout(()=>moved=false,50)}};for(const k of['pointerup','pointercancel'])addEventListener(k,up);
+function zoom(k,cx,cy,quiet){const b=svg.getBoundingClientRect(),r0=R,u=(cx??b.x+b.width/2)-b.x-b.width/2,v=(cy??b.y+b.height/2)-b.y-b.height/2;R*=k;R=Math.min(14,Math.max(.35,R));X+=u*(r0-R);Y+=v*(r0-R);lim();quiet?vbox():draw('')}
+svg.addEventListener('wheel',e=>{e.preventDefault();follow=false;zoom(e.deltaY>0?1.25:.8,e.clientX,e.clientY)},{passive:false});
+// 定位：手机自己算位置，不上传；没有网也能用
+let me=null,wid=null,follow=true;const GEO=MAP.geo;
+const dirs='东 东南 南 西南 西 西北 北 东北'.split(' '),far=d=>d<950?`${Math.max(10,Math.round(d/10)*10)} 米`:`${(d/1000).toFixed(1)} 公里`;
+const dot=r=>me?`<g pointer-events="none"><circle cx="${me.x}" cy="${me.y}" r="${Math.min(me.a,300)}" fill="#2f8fff" fill-opacity=".18"/><circle cx="${me.x}" cy="${me.y}" r="${9*r}" fill="#1a73e8" stroke="#fff" stroke-width="${3*r}"/></g>`:'';
+function near(){if(!me)return;const L=N.map(o=>({...o,d:Math.hypot(o.p[0]-me.x,o.p[1]-me.y)})).sort((a,b)=>a.d-b.d),n=near.n=L[0];
+ const to=dirs[(Math.round(Math.atan2(n.p[1]-me.y,n.p[0]-me.x)/(Math.PI/4))+8)%8],err=`定位误差约 ${Math.round(me.a)} 米`,alh=Math.hypot(MAP.alh[0]-me.x,MAP.alh[1]-me.y)<380&&n.d>150;
+ const T=n.d>6000?`你现在离格拉纳达直线约 ${far(n.d)}，不在城里。`:me.a>300?`定位还不准，误差约 ${Math.round(me.a)} 米。走到露天的地方等一会儿，会自动变准。`:alh?'你在阿尔罕布拉宫一带，宫里的故事在另一个导览里。':n.d<=Math.max(45,Math.min(me.a,80))?`你在「${n.s.zh}」附近。${err}。`:`离你最近的是「${n.s.zh}」，往${to}直线约 ${far(n.d)}。${err}。`;
+ $('near').innerHTML=`<p>${esc(T)}</p>`+(n.d>6000?'':`<div>${alh?'<button data-alh="1">打开阿尔罕布拉宫导览</button>':''}${L.slice(0,3).map(o=>`<button data-i="${o.i}"><span>${o.i}　${esc(o.s.zh)}</span><small>${far(o.d)}</small></button>`).join('')}</div>`);return n}
+function center(){if(me&&near.n&&near.n.d<6000){X=me.x;Y=me.y;R=Math.max(.7,Math.min(4,near.n.d/(Math.min(B.width,B.height)/2-50)));draw('')}}
+function gps(){if(wid!=null){if(me&&!follow){follow=true;center();return}navigator.geolocation.clearWatch(wid);wid=me=null;$('gps').setAttribute('aria-pressed',false);$('near').innerHTML='';draw(view);return}
+ if(!navigator.geolocation){$('near').innerHTML='<p>这个浏览器不能定位，请用 Safari 或 Chrome 打开。</p>';return}
+ follow=true;$('gps').setAttribute('aria-pressed',true);$('near').innerHTML='<p>正在找你的位置。没有网时可能要等一分钟，站在露天的地方更快。</p>';
+ wid=navigator.geolocation.watchPosition(p=>{const c=p.coords;me={x:(c.longitude-GEO[1])*GEO[2],y:(GEO[0]-c.latitude)*GEO[3],a:c.accuracy||30};near();if(ptr.size)return;follow?center():draw(view)},
+  e=>{if(e.code==1){navigator.geolocation.clearWatch(wid);wid=me=null;$('gps').setAttribute('aria-pressed',false);$('near').innerHTML='<p>手机没有允许定位。苹果手机：设置，隐私与安全性，定位服务，打开后选「Safari 网站」，改成「使用 App 期间」。安卓手机：点网址左边的图标，权限，允许位置。改完回来再点一次「我在哪」。</p>'}else if(!me)$('near').innerHTML='<p>还没收到定位信号。走到露天的地方等一会儿，会自动出来。</p>'},{enableHighAccuracy:true,maximumAge:5000,timeout:60000})}
+$('views').innerHTML='<button id="gps" aria-pressed="false">我在哪</button>'+Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('');
+let first=true;const mapShow=()=>{draw(view);if(first){first=false;st.cur&&cur?look(cur):fit(V.all[1])}else draw(view)},mapSize=()=>{if(!ptr.size)view=='all'?fit(V.all[1]):draw(view)},mapView=v=>{view=v;fit(V[v][1])};
+
+const on=()=>!au.paused&&au.dataset.k==key(),started=()=>Object.keys(st.done).length||st.cur;
+const DLE=$('dl');function home(){const n=S.filter(s=>st.done[s.id]).length,all=n>=S.length,p=DATA.people||[];
+$('v-home').innerHTML=`<header class="top"><img src="${W.hero}" alt=""><div><h1>${esc(W.title)}</h1><p>${esc(W.lead)}</p></div></header><div id="dlbox"></div>
+<div class="pad"><button class="big" data-go="${st.cur?'resume':'0'}">${quiet?(st.cur?`接着看：${cur}　${esc(S[cur].zh)}`:'从头开始看'):!st.cur?'从头开始听':all?'全部听完了，再听一遍':(tale?'接着听故事：'+esc(T().t):`接着听：${cur}　${esc(S[cur].zh)}`)}<small>${!st.cur?quiet?'声音正在录，先看文字和图片':`先听 ${mins(S[0].a.dur).slice(2)}开场，再出发`:quiet?'声音正在录，先看文字和图片':`听过 ${n} 站，共 ${S.length} 站`}</small></button>
+<div class="two"><button data-t="map">看地图<br>找我在哪</button><button data-t="list">${XT.length?'主线和故事<br>一览':'全部地方<br>一览'}</button></div>
+${p.length?`<h2>今天只要记住三个人</h2><ul class="ppl">${p.map(x=>`<li><img src="${x.f}" alt="${esc(x.n)}，想象画" style="object-position:${x.x}% ${x.y}%"><div><b>${esc(x.r)}：${esc(x.n)}</b><span>${esc(x.w)}</span></div></li>`).join('')}</ul>`:''}
+<h2>${esc(W.route)}</h2>${DATA.chapters.map((c,k)=>k?`<button class="ch" data-ch="${k}"><b>${esc(c.t)}</b><small>${quiet?'':c.ids.filter(i=>st.done[i]).length+' / '}${c.ids.length} 站</small>${c.d?`<span>${esc(c.d)}</span>`:''}</button>`:'').join('')}
+<div class="fold"><details><summary>${esc(W.tips)}</summary><ul>${DATA.tips.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>
+<details><summary>怎么用</summary><ul><li>在酒店的 Wi-Fi 先下载好，到了现场不用网。</li><li>走到哪一站，就在地图上点那个数字，或者点「下一站」。</li>${XT.length?'<li>讲完以后，有故事的地方会出现「听故事」。不听也能接着走。</li>':'<li>不用按顺序走，走到哪里就点哪里。</li>'}<li>想回到开头，点左下角「首页」。</li><li>戴耳机听，宫殿里请小声。</li></ul></details>
+<details><summary>照片、画、地图和声音的来源</summary><ul>${DATA.credits.map(p=>`<li><a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.zh)}</a>：${esc(p.by)}，<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>，缩小、裁切过</li>`).join('')}<li>地图：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></li><li>语音：电脑合成</li><li>定位：只在你的手机里算，不会传出去</li></ul></details>
+${quiet?'':`<details><summary>备用：只要声音文件</summary><p>万一网页打不开，用这个。<a href="mp3.zip" download>下载全部声音（按站编号的压缩包）</a>，存进手机，用播放器也能听。</p></details>`}</div>
+${W.other?`<a class="city" href="${W.other.href}"><b>${esc(W.other.t)}</b><span>${esc(W.other.d)}</span></a>`:''}
+${st.cur?'<button class="txtb" id="reset">清除听过的记号，从头开始</button>':''}</div>`;$('dlbox').append(DLE);DLE.hidden=false}
+const nRow=(s,i)=>`<button class="row${st.done[s.id]?' done':''}${i==cur&&!tale?' on':''}" data-i="${i}"><i>${i}</i><span><b>${esc(s.zh)}</b><span>${esc(s.line)}</span>${s.t?`<small>${esc(s.t)}</small>`:''}</span><small>${len(s)}</small></button>`+(s.s!=null?`<button class="sub" data-x="${i}"><span>${badge(XT[s.s].kind)}故事：${esc(XT[s.s].t)}</span><small>${mm(XT[s.s].a.dur)}</small></button>`:'');
+function list(){$('v-list').innerHTML=`<div class="head"><h2>${seg?'精彩故事':XT.length?'主线':'全部地方'}</h2><p>${seg?'每个都标明真事还是传说。单独听，不影响主线。':W.list}</p></div>
+${XT.length?`<div class="seg"><button data-s="0" aria-pressed="${!seg}">主线 ${S.length} 站</button><button data-s="1" aria-pressed="${!!seg}">故事 ${XT.length} 个</button></div>`:""}<div class="part">${seg?`<h3></h3>`+XT.map((x,j)=>{const i=x.stop;return `<button class="row${st.done['x_'+S[i].id]?' done':''}${i==cur&&tale?' on':''}" data-x="${i}"><i>${i}</i><span><b>${esc(x.t)}</b><span>${badge(x.kind)}${esc(S[i].zh)}</span><small>${esc(x.when)}</small></span><small>${mm(x.a.dur)}</small></button>`}).join(''):DATA.chapters.map((c,k)=>`<h3 id="ch${k}">${esc(c.t)}</h3>${c.d?`<p>${esc(c.d)}</p>`:''}`+c.ids.map(id=>{const i=S.findIndex(s=>s.id==id);return nRow(S[i],i)}).join('')).join('')}</div>`}
+const cues=t=>t.a.cues.map((c,i)=>`<span data-c="${i}">${esc(c[1])}</span>`).join('');
+function stop(){const s=S[cur],x=s.s!=null?XT[s.s]:null;$('v-stop').innerHTML=`<button class="back" id="bk">返回</button><div class="pics">${s.img.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.zh)}"><figcaption>${esc(p.zh)}</figcaption></figure>`).join('')}</div><div class="pad">
+<h2 class="n">${cur}　${esc(s.zh)}</h2><p class="es" lang="es">${esc(s.es)}</p><p class="one">${esc(s.line)}</p>
+<div class="go">${quiet?`<p>声音正在录，先看下面的文字。</p>`:`<button data-i="${cur}">${XT.length?"听主线":"开始听讲解"}<small>${mm(s.a.dur)}</small></button>`}${x?`<button class="st" data-x="${cur}">听故事：${esc(x.t)}<small>${badge(x.kind)}${mm(x.a.dur)}</small></button>`:''}</div>
+<p class="key">${esc(s.remember)}</p>${s.when&&s.when.length?`<h2>什么时候</h2><ul>${s.when.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
+<h2>站在这里看什么</h2><ul class="look">${s.look.map(l=>`<li><b>${esc(l.t)}</b>${esc(l.d)}</li>`).join('')}</ul>
+<h2>怎么找到这里</h2><p>${esc(s.where)}${s.min?`　建议停留约 ${s.min} 分钟。`:''}${s.visit?`<br>${esc(s.visit)}`:''}</p>
+${s.who.length?`<h2>这一站的人</h2><ul class="look">${s.who.map(p=>`<li><b>${esc(p.n)}</b>${esc(p.w)}</li>`).join('')}</ul>`:''}
+${s.legend?`<h2>哪些是传说</h2><p>${esc(s.legend)}</p>`:""}<h2>${XT.length?"主线的文字":"讲解的文字"}</h2>${quiet?"":`<p class="es">点哪句，从哪句开始听</p>`}<div class="txt" data-w="0">${cues(s)}</div>
+${x?`<h2>故事的文字：${esc(x.t)}</h2><p class="es">${badge(x.kind)}${esc(x.when)}</p><div class="txt" data-w="1">${cues(x)}</div>`:''}
+<div class="fold"><details><summary>这一站的来源</summary><ul>${s.facts.map(f=>`<li>${esc(f.claim)}<br><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.level)}：${esc(f.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></li>`).join('')}</ul></details></div>
+${S[cur+1]?`<div class="go"><button data-n="1">去下一站：${cur+1}　${esc(S[cur+1].zh)}</button></div>`:''}</div>`}
+// 页面切换：手机的返回键也能用
+const SY={};function nav(p){if(p==page)return p=='home'||p=='list'?scrollTo(0,0):0;location.hash=p}
+function route(){const p=(location.hash.slice(1)||'home'),q=['home','map','list','stop','play'].includes(p)?p:'home';if(page)SY[page]=scrollY;if(q!='play'&&q!='stop')from=q;page=q;
+ for(const v of['home','map','list','stop'])$('v-'+v).hidden=v!=q&&!(q=='play'&&v==from);$('story').hidden=q!='play';document.body.style.overflow=q=='play'?'hidden':'';
+ for(const b of $('tabs').children)b.dataset.t==q?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+ paint();if(q!='play')scrollTo(0,q=='stop'?0:SY[q]||0);if(q=='play'){sc=line=-9;frame();if(ended())end()}}
+function paint(){({home,list,stop,map:mapShow})[page]?.();bar()}
+function bar(){const t=T(),h=au.dataset.k==key(),c=h?au.currentTime:0,n=(tale?`故事　${t.t}`:`${cur}　${t.zh}`);$('ttl').textContent=`${n}　${mm(c)} / ${mm(t.a.dur)}`;$('pp').textContent=$('mp').textContent=on()?'暂停':'播放';$('spd').textContent=rate+' 倍';$('prev').textContent=tale?'回主线':'上一站';
+ const m=h&&page!='play';$('mini').hidden=!m;document.body.classList.toggle('mini-on',m);if(m)$('mt').innerHTML=`<b>${esc(n)}</b>${on()?'正在讲':'停在'} ${mm(c)} / ${mm(t.a.dur)}`}
+function play(at){const k=key();if(au.dataset.k!=k){au.dataset.k=k;au.src=blobs[k]||k}
+ if(at!=null){const go=()=>{au.currentTime=at};au.readyState?go():au.addEventListener('loadedmetadata',go,{once:true})}
+ au.playbackRate=au.defaultPlaybackRate=rate;$('msg').textContent='';
+ au.play().catch(e=>{if(e.name=='AbortError')return;$('msg').textContent=e.name=='NotAllowedError'?'请再点一次播放':'这一段没有加载出来，请检查网络后再点一次'});
+ if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:tale?T().t:S[cur].zh,artist:'格拉纳达全城语音导览'})}catch{}
+ ahead()}
+function go(i,x=false,at=0){if(i<0||i>=S.length)return;const k=key();cur=i;tale=x&&S[i].s!=null;if(quiet){keep();page=='stop'?(stop(),scrollTo(0,0)):nav('stop');return}if(key()!=k)au.pause();view='';keep();sc=line=-9;play(at);page=='play'?(frame(),bar()):nav('play')}
+// 放映：图跟着讲解换，字幕跟着声音走
+let sc=-9,flip=0,lock=null,line=-9;const ended=()=>au.ended&&au.dataset.k==key();
+const storyBtn=()=>{const s=S[cur],x=!tale&&s.s!=null&&XT[s.s];return x?`<button class="st" data-x="${cur}">听故事：${esc(x.t)}<small>${esc(x.kind)}　${mm(x.a.dur)}</small></button>`:''};
+function frame(){if($('story').hidden)return;const t=T(),now=au.dataset.k==key()?au.currentTime:0,A=t.a.scenes;let i=A.length-1;while(i>0&&A[i].t>now+.05)i--;
+ const id=key()+i;if(id!==sc){sc=id;const c=A[i],n=$('p'+(flip^=1)),o=$('p'+(flip^1)),d=Math.max(8,(A[i+1]?.t??t.a.dur)-c.t+1.5);n.classList.remove('mv');n.src=c.f;n.alt=c.cap;n.style.objectPosition=n.style.transformOrigin=c.x+'% '+c.y+'%';n.style.setProperty('--d',d+'s');void n.offsetWidth;n.classList.add('mv','on');o.classList.remove('on');$('cap').textContent=c.cap;if(A[i+1])new Image().src=A[i+1].f}
+ if(ended())return;const C=t.a.cues;let k=C.length-1;while(k>0&&C[k][0]>now+.05)k--;if(k!==line){line=k;$('sub').className='';$('sub').innerHTML=`<div>${esc(C[k][1])}</div>`+(k==C.length-1?storyBtn():'')}}
+function end(){if($('story').hidden)return;const n=S[cur+1];line=-9;$('sub').className='end';
+ $('sub').innerHTML=storyBtn()+(n?`<h2 style="margin-top:12px">下一站：${cur+1}　${esc(n.zh)}</h2><p>${esc(n.where)}</p><button data-n="1">到了，开始听</button>`:'<h2 style="margin-top:12px">全部讲完了</h2><p>谢谢您一路听到这里。</p><button data-t="home">回首页</button>')}
+async function awake(o){try{if(o&&!lock)lock=await navigator.wakeLock?.request('screen');else if(!o&&lock){await lock.release();lock=null}}catch{lock=null}}
+au.addEventListener('play',()=>awake(1));au.addEventListener('pause',()=>awake(0));au.addEventListener('seeked',()=>{sc=line=-9;frame()});
+document.addEventListener('visibilitychange',()=>{lock=null;if(!document.hidden&&!au.paused)awake(1)});
+if('mediaSession' in navigator)for(const [a,f] of [['nexttrack',()=>go(cur+1)],['previoustrack',()=>go(tale?cur:cur-1)],['seekbackward',()=>au.currentTime=Math.max(0,au.currentTime-15)]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+const abs=f=>new URL(f,location.href.split('#')[0]).href;
+const FI=Object.keys(DATA.size).filter(f=>/^img/.test(f)),ALL=[...(quiet?[]:S).flatMap(s=>[s.a.f,...(s.s!=null?[XT[s.s].a.f]:[])]),...FI],HTMLF=new Set(FI);
+let box=null,sw=false,nosave=false;const has=new Set();
+// 存进手机：读完整个文件、大小对上了才算下好
+async function get(f){if(has.has(f)&&(blobs[f]||HTMLF.has(f)))return;let r=box&&await box.match(abs(f));
+ if(!r){r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.blob();if(b.size<1000||DATA.size[f]&&b.size!=DATA.size[f])throw 0;const type=/mp3/.test(f)?'audio/mpeg':'image/jpeg';r=new Response(b,{headers:{'content-type':type,'content-length':b.size}});if(box)try{await box.put(abs(f),r.clone())}catch{nosave=true}}
+ if(!HTMLF.has(f)&&!blobs[f])blobs[f]=URL.createObjectURL(await r.blob());has.add(f)}
+const ahead=()=>{if(quiet)return;const s=S[cur],n=S[cur+1];(async()=>{for(const f of [s.a.f,s.s!=null&&XT[s.s].a.f,n&&n.a.f])if(f)try{await get(f)}catch{}state()})()};
+let busy=false;const safe=()=>sw&&box&&!nosave;
+function state(){const n=has.size,N=ALL.length,ok=n>=N;$('dl').className=ok?'ok':'';$('du').style.width=n/N*100+'%';
+ if(ok){$('dt').textContent=safe()?'全部下好了，没有网也能用':'全部准备好了，这一页不要关';$('dp').hidden=safe();$('dp').textContent=safe()?'':'这个浏览器没能存进手机，关掉或刷新后要重新下载。'}
+ else if($('dp').hidden=false,busy){$('dt').textContent=`正在下载 ${n} / ${N}`;$('dp').textContent='请不要锁屏，也不要切到别的 App。断了也没关系，再点一次会接着下。';$('save').textContent='下载中'}
+ else{$('dt').textContent=n?`还差 ${N-n} 个没下好`:'先在酒店的 Wi-Fi 下载好';$('dp').textContent=quiet?'现在能下载地图、文字和图片。声音录好以后，再下载一次。':'下载一次，到了现场不用网，点哪里就讲哪里。';$('save').textContent=n?'接着下载':`全部下载到手机（约 ${DATA.mb} MB）`}}
+async function all(){if(busy)return;busy=true;$('save').disabled=true;state();let l;try{l=await navigator.wakeLock?.request('screen')}catch{}try{await navigator.storage?.persist?.()}catch{}
+ for(let k=0;k<3&&has.size<ALL.length;k++){const Q=ALL.filter(f=>!has.has(f));await Promise.all([1,2,3,4].map(async()=>{for(let f;f=Q.shift();){try{await get(f)}catch{}state()}}))}
+ busy=false;$('save').disabled=false;try{l?.release()}catch{}state()}
+async function boot(){try{box=await caches.open('gra-files')}catch{}
+ try{if('serviceWorker' in navigator){const old=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(old&&au.paused&&!busy)location.reload()});await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;sw=true}}catch{}
+ if(box){try{const want=new Set(ALL.map(abs));for(const q of await box.keys())if(!want.has(q.url))await box.delete(q)}catch{}
+  for(const f of ALL)try{if(await box.match(abs(f)))await get(f)}catch{}}
+ state()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i],[data-v],[data-c],[data-n],[data-x],[data-t],[data-s],[data-go],[data-ch],[data-many],[data-alh],button');if(!t||t.closest('#svg')&&typeof moved!='undefined'&&moved)return;const d=t.dataset,I=t.id;
+ if(d.t)nav(d.t);else if(d.v){follow=false;mapView(d.v)}else if(d.many){follow=false;view='';fit(d.many.split(','),.35)}else if(d.alh){location.href='../alhambra-guide/'}else if(I=='zi'||I=='zo'){follow=false;zoom(I=='zi'?.6:1.6)}else if(d.x)go(+d.x,true);else if(d.i)go(+d.i);else if(d.n)go(cur+1);
+ else if(d.go){const n=S.filter(s=>st.done[s.id]).length;if(d.go=='0'||n>=S.length)go(0);else if(au.dataset.k==key()&&!ended()){play();nav('play')}else go(cur,tale)}
+ else if(d.c)go(cur,t.parentNode.dataset.w=='1',(t.parentNode.dataset.w=='1'?XT[S[cur].s]:S[cur]).a.cues[d.c][0]);
+ else if(d.s){seg=+d.s;list();scrollTo(0,0)}else if(d.ch){seg=0;page=='list'?0:(SY.list=0,nav('list'));setTimeout(()=>$('ch'+d.ch)?.scrollIntoView(),60)}
+ else if(I=='pp'||I=='mp'){on()?au.pause():ended()?play(0):play()}else if(I=='mt')nav('play');else if(I=='x'||I=='bk')nav(from);else if(I=='more')nav('stop');
+ else if(I=='nxt')go(cur+1);else if(I=='prev')go(tale?cur:cur-1);else if(I=='b15'){au.currentTime=Math.max(0,au.currentTime-15)}
+ else if(I=='spd'){rate={1:1.2,1.2:1.5,1.5:.9,.9:1}[rate]||1;au.playbackRate=rate;keep();bar()}else if(I=='gps')gps();else if(I=='save')all();
+ else if(I=='reset'){au.pause();au.dataset.k='';st={done:{}};cur=0;tale=false;try{localStorage.setItem('gra2','{}')}catch{}paint();scrollTo(0,0)}});
+$('svg').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('seek').addEventListener('input',e=>{const t=e.target.value/1000*T().a.dur;au.dataset.k==key()?au.currentTime=t:play(t)});
+au.addEventListener('timeupdate',()=>{if(au.dataset.k!=key())return;const c=T().a.cues,t=au.currentTime;let i=c.length-1;while(i>0&&c[i][0]>t+.05)i--;$('seek').value=t/T().a.dur*1000;bar();frame();
+ if(page=='stop'){const w=$('v-stop').querySelector(`[data-w="${+tale}"]`);if(w&&!w.children[i]?.classList.contains('now')){for(const x of $('v-stop').querySelectorAll('.now'))x.classList.remove('now');w.children[i]?.classList.add('now')}}});
+for(const x of['play','pause'])au.addEventListener(x,bar);
+au.addEventListener('ended',()=>{st.done[doneKey()]=1;keep();if(page!='play')paint();end();bar()});
+new ResizeObserver(()=>{if(page=='map')mapSize()}).observe($('v-map'));
+addEventListener('hashchange',route);if(/play|stop/.test(location.hash))history.replaceState(0,'','#home');route();boot();
+}</script></body></html>
