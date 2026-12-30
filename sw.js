@@ -1,5 +1,5 @@
 // 离线用：先看手机里存好的，没有才上网
-const C='gra-files',SHELL='gra-shell-85fc3b8b',F=['./','index.html','map.js','data.js','manifest.webmanifest','icon.png'];
+const C='gra-files',SHELL='gra-shell-310190bf',F=['./','index.html','map.js','data.js','manifest.webmanifest','icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('gra-shell-')&&n!=SHELL).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!='GET'||!q.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{
