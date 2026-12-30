@@ -74,7 +74,7 @@ details ul{padding:0 0 14px 20px}details li{margin-bottom:8px;font-size:16px;lin
 .pt{position:absolute;top:calc(12px + env(safe-area-inset-top));z-index:2;min-height:46px;padding:0 16px;border-radius:23px;background:#140a07cc;color:#fff;font-weight:700}#x{left:12px}#more{right:12px}
 #cap{position:absolute;right:12px;bottom:6px;left:12px;z-index:2;font-size:13px;text-align:right;color:#ffffffd0;text-shadow:0 1px 3px #000}
 #sub{font-size:22px;line-height:1.5;font-weight:600;padding:8px 20px 10px;height:9.6em;max-width:760px;width:100%;margin:0 auto;flex:none;overflow-y:auto}
-#sub.end{height:auto;max-height:62%}#sub h2{margin:0;font-size:23px}#sub p{font-size:16px;font-weight:400;margin-top:2px}
+#sub.end{height:auto;max-height:48vh}#sub h2{margin:0;font-size:23px}#sub p{font-size:16px;font-weight:400;margin-top:2px}
 #sub button{display:block;width:100%;margin-top:10px;min-height:56px;padding:8px 16px;border-radius:14px;background:var(--wall);color:#fff;font-size:18px;font-weight:700;line-height:1.35}#sub button.st{background:var(--gold);color:#2b1a00}#sub button small{display:block;font-size:14px;font-weight:400}
 #ctl{flex:none;max-width:760px;width:100%;margin:auto;padding:6px 14px 8px;border-top:1px solid #ffffff22}
 #ttl{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#seek{width:100%;height:28px;margin:0;accent-color:#58b7e6}
@@ -88,6 +88,8 @@ details ul{padding:0 0 14px 20px}details li{margin-bottom:8px;font-size:16px;lin
 @media(max-height:720px){#sub{font-size:20px;height:8em}}
 @media(max-height:520px){#story{flex-direction:row}#pic{flex:1.1}#story>div:last-child{flex:1;display:flex;flex-direction:column;overflow:auto}#sub{height:auto;flex:1;max-height:none}#sub.end{max-height:none}#pic::after{display:none}:root{--tabs:46px}#tabs svg{display:none}}
 @media(prefers-reduced-motion:reduce){#pic img.mv{animation:none}#pic img{transition:none}}
+.row span .k{display:inline-block;margin-right:6px}
+#sub .re{background:none;color:#fff;text-decoration:underline;padding:10px 0;margin:4px 0 0;font-size:16px;font-weight:600}button:disabled{opacity:.35}
 :root{--wall:light-dark(#8a1f3d,#6d1730)}.top{background:#6d1730}.top::after{background:linear-gradient(#2a071200 20%,#2a0712e6)}#story{background:#12080b}.two button{color:light-dark(#7a1b36,#ffb5c6)}#tabs [aria-current=page]{color:light-dark(#8a1f3d,#ff9db4)}
 #near button{color:#4d0f22}.views button[aria-pressed=true]{color:#6d1730}
 #svg{background:#efe3d0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -117,7 +119,7 @@ details ul{padding:0 0 14px 20px}details li{margin-bottom:8px;font-size:16px;lin
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S=DATA.stops,XT=DATA.stories,au=$('au'),blobs={},mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),mins=t=>`约 ${Math.max(1,Math.round(t/60))} 分钟`;
 let st={};try{st=JSON.parse(localStorage.getItem('gra2')||'{}')}catch{}
-st.done=st.done||{};let cur=Math.max(0,S.findIndex(s=>s.id===st.cur)),tale=!!(st.tale&&S[cur].s!=null),rate=st.rate||1,view='',page='',seg=0,from='home';
+st.done=st.done||{};st.pos=st.pos||{};let cur=Math.max(0,S.findIndex(s=>s.id===st.cur)),tale=!!(st.tale&&S[cur].s!=null),rate=st.rate||1,view='',page='',seg=0,from='home';
 const W=DATA.site,quiet=!!DATA.quiet,len=t=>quiet?'':mm(t.a.dur);
 const T=()=>tale?XT[S[cur].s]:S[cur],key=()=>T().a.f,doneKey=()=>(tale?'x_':'')+S[cur].id;
 const keep=()=>{st.cur=S[cur].id;st.tale=tale;st.rate=rate;try{localStorage.setItem('gra2',JSON.stringify(st))}catch{}};
@@ -174,10 +176,13 @@ function gps(){if(wid!=null){if(me&&!follow){follow=true;center();return}navigat
 $('views').innerHTML='<button id="gps" aria-pressed="false">我在哪</button>'+Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('');
 let first=true;const mapShow=()=>{draw(view);if(first){first=false;st.cur&&cur?look(cur):fit(V.all[1])}else draw(view)},mapSize=()=>{if(!ptr.size)view=='all'?fit(V.all[1]):draw(view)},mapView=v=>{view=v;fit(V[v][1])};
 
+const left=()=>{const p=st.pos[doneKey()];return p>5&&p<T().a.dur-3?p:0};
+// 首页大按钮：没听完就接着听，听完了就去下一站
+const nextUp=()=>{if(!st.cur)return{i:0,x:false};if(!st.done[doneKey()]||left())return{i:cur,x:tale,re:1};let i=tale&&!st.done[S[cur].id]?cur:cur+1;if(i>=S.length)i=S.findIndex(s=>!st.done[s.id]);return i<0?null:{i,x:false}};
 const on=()=>!au.paused&&au.dataset.k==key(),started=()=>Object.keys(st.done).length||st.cur;
-const DLE=$('dl');function home(){const n=S.filter(s=>st.done[s.id]).length,all=n>=S.length,p=DATA.people||[];
+const DLE=$('dl');function home(){const n=S.filter(s=>st.done[s.id]).length,u=nextUp(),p=DATA.people||[];
 $('v-home').innerHTML=`<header class="top"><img src="${W.hero}" alt=""><div><h1>${esc(W.title)}</h1><p>${esc(W.lead)}</p></div></header><div id="dlbox"></div>
-<div class="pad"><button class="big" data-go="${st.cur?'resume':'0'}">${quiet?(st.cur?`接着看：${cur}　${esc(S[cur].zh)}`:'从头开始看'):!st.cur?'从头开始听':all?'全部听完了，再听一遍':(tale?'接着听故事：'+esc(T().t):`接着听：${cur}　${esc(S[cur].zh)}`)}<small>${!st.cur?quiet?'声音正在录，先看文字和图片':`先听 ${mins(S[0].a.dur).slice(2)}开场，再出发`:quiet?'声音正在录，先看文字和图片':`听过 ${n} 站，共 ${S.length} 站`}</small></button>
+<div class="pad"><button class="big" data-go="${st.cur?'resume':'0'}">${quiet?(st.cur?`接着看：${cur}　${esc(S[cur].zh)}`:'从头开始看'):!st.cur?'从头开始听':!u?'全部听完了，再听一遍':u.re?(tale?'接着听故事：'+esc(T().t):`接着听：${cur}　${esc(S[cur].zh)}`):`下一站：${u.i}　${esc(S[u.i].zh)}`}<small>${!st.cur?quiet?'声音正在录，先看文字和图片':`先听 ${mins(S[0].a.dur).slice(2)}开场，再出发`:quiet?'声音正在录，先看文字和图片':`${u?.re&&left()?`从 ${mm(left())} 接着讲　`:''}听过 ${n} 站，共 ${S.length} 站`}</small></button>
 <div class="two"><button data-t="map">看地图<br>找我在哪</button><button data-t="list">${XT.length?'主线和故事<br>一览':'全部地方<br>一览'}</button></div>
 ${p.length?`<h2>今天只要记住三个人</h2><ul class="ppl">${p.map(x=>`<li><img src="${x.f}" alt="${esc(x.n)}，想象画" style="object-position:${x.x}% ${x.y}%"><div><b>${esc(x.r)}：${esc(x.n)}</b><span>${esc(x.w)}</span></div></li>`).join('')}</ul>`:''}
 <h2>${esc(W.route)}</h2>${DATA.chapters.map((c,k)=>k?`<button class="ch" data-ch="${k}"><b>${esc(c.t)}</b><small>${quiet?'':c.ids.filter(i=>st.done[i]).length+' / '}${c.ids.length} 站</small>${c.d?`<span>${esc(c.d)}</span>`:''}</button>`:'').join('')}
@@ -191,7 +196,7 @@ const nRow=(s,i)=>`<button class="row${st.done[s.id]?' done':''}${i==cur&&!tale?
 function list(){$('v-list').innerHTML=`<div class="head"><h2>${seg?'精彩故事':XT.length?'主线':'全部地方'}</h2><p>${seg?'每个都标明真事还是传说。单独听，不影响主线。':W.list}</p></div>
 ${XT.length?`<div class="seg"><button data-s="0" aria-pressed="${!seg}">主线 ${S.length} 站</button><button data-s="1" aria-pressed="${!!seg}">故事 ${XT.length} 个</button></div>`:""}<div class="part">${seg?`<h3></h3>`+XT.map((x,j)=>{const i=x.stop;return `<button class="row${st.done['x_'+S[i].id]?' done':''}${i==cur&&tale?' on':''}" data-x="${i}"><i>${i}</i><span><b>${esc(x.t)}</b><span>${badge(x.kind)}${esc(S[i].zh)}</span><small>${esc(x.when)}</small></span><small>${mm(x.a.dur)}</small></button>`}).join(''):DATA.chapters.map((c,k)=>`<h3 id="ch${k}">${esc(c.t)}</h3>${c.d?`<p>${esc(c.d)}</p>`:''}`+c.ids.map(id=>{const i=S.findIndex(s=>s.id==id);return nRow(S[i],i)}).join('')).join('')}</div>`}
 const cues=t=>t.a.cues.map((c,i)=>`<span data-c="${i}">${esc(c[1])}</span>`).join('');
-function stop(){const s=S[cur],x=s.s!=null?XT[s.s]:null;$('v-stop').innerHTML=`<button class="back" id="bk">返回</button><div class="pics">${s.img.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.zh)}"><figcaption>${esc(p.zh)}</figcaption></figure>`).join('')}</div><div class="pad">
+function stop(){const s=S[cur],x=s.s!=null?XT[s.s]:null;$('v-stop').innerHTML=`<button class="back" id="bk">${HS.at(-2)=='play'?'回到播放':'返回'}</button><div class="pics">${s.img.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.zh)}"><figcaption>${esc(p.zh)}</figcaption></figure>`).join('')}</div><div class="pad">
 <h2 class="n">${cur}　${esc(s.zh)}</h2><p class="es" lang="es">${esc(s.es)}</p><p class="one">${esc(s.line)}</p>
 <div class="go">${quiet?`<p>声音正在录，先看下面的文字。</p>`:`<button data-i="${cur}">${XT.length?"听主线":"开始听讲解"}<small>${mm(s.a.dur)}</small></button>`}${x?`<button class="st" data-x="${cur}">听故事：${esc(x.t)}<small>${badge(x.kind)}${mm(x.a.dur)}</small></button>`:''}</div>
 <p class="key">${esc(s.remember)}</p>${s.when&&s.when.length?`<h2>什么时候</h2><ul>${s.when.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
@@ -203,29 +208,30 @@ ${x?`<h2>故事的文字：${esc(x.t)}</h2><p class="es">${badge(x.kind)}${esc(x
 <div class="fold"><details><summary>这一站的来源</summary><ul>${s.facts.map(f=>`<li>${esc(f.claim)}<br><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.level)}：${esc(f.url.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></li>`).join('')}</ul></details></div>
 ${S[cur+1]?`<div class="go"><button data-n="1">去下一站：${cur+1}　${esc(S[cur+1].zh)}</button></div>`:''}</div>`}
 // 页面切换：手机的返回键也能用
-const SY={};function nav(p){if(p==page)return p=='home'||p=='list'?scrollTo(0,0):0;location.hash=p}
-function route(){const p=(location.hash.slice(1)||'home'),q=['home','map','list','stop','play'].includes(p)?p:'home';if(page)SY[page]=scrollY;if(q!='play'&&q!='stop')from=q;page=q;
+const SY={},HS=[];let push=false;function nav(p){if(p==page)return p=='home'||p=='list'?scrollTo(0,0):0;if(p=='play'&&page=='stop'&&HS.at(-2)=='play')return history.back();push=true;location.hash=p}
+const back=()=>HS.length>1?history.back():nav(from);
+function route(){const p=(location.hash.slice(1)||'home'),q=['home','map','list','stop','play'].includes(p)?p:'home';if(!push&&HS.at(-2)==q)HS.pop();else if(HS.at(-1)!=q)HS.push(q);push=false;if(page)SY[page]=scrollY;if(q!='play'&&q!='stop')from=q;page=q;
  for(const v of['home','map','list','stop'])$('v-'+v).hidden=v!=q&&!(q=='play'&&v==from);$('story').hidden=q!='play';document.body.style.overflow=q=='play'?'hidden':'';
  for(const b of $('tabs').children)b.dataset.t==q?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  paint();if(q!='play')scrollTo(0,q=='stop'?0:SY[q]||0);if(q=='play'){sc=line=-9;frame();if(ended())end()}}
 function paint(){({home,list,stop,map:mapShow})[page]?.();bar()}
-function bar(){const t=T(),h=au.dataset.k==key(),c=h?au.currentTime:0,n=(tale?`故事　${t.t}`:`${cur}　${t.zh}`);$('ttl').textContent=`${n}　${mm(c)} / ${mm(t.a.dur)}`;$('pp').textContent=$('mp').textContent=on()?'暂停':'播放';$('spd').textContent=rate+' 倍';$('prev').textContent=tale?'回主线':'上一站';
+function bar(){const t=T(),h=au.dataset.k==key(),c=h?au.currentTime:0,n=(tale?`故事　${t.t}`:`${cur}　${t.zh}`);$('ttl').textContent=`${n}　${mm(c)} / ${mm(t.a.dur)}`;$('pp').textContent=$('mp').textContent=on()?'暂停':'播放';$('spd').textContent=rate+' 倍';$('prev').textContent=tale?'回主线':'上一站';$('nxt').disabled=!S[cur+1];$('prev').disabled=!tale&&!cur;
  const m=h&&page!='play';$('mini').hidden=!m;document.body.classList.toggle('mini-on',m);if(m)$('mt').innerHTML=`<b>${esc(n)}</b>${on()?'正在讲':'停在'} ${mm(c)} / ${mm(t.a.dur)}`}
 function play(at){const k=key();if(au.dataset.k!=k){au.dataset.k=k;au.src=blobs[k]||k}
  if(at!=null){const go=()=>{au.currentTime=at};au.readyState?go():au.addEventListener('loadedmetadata',go,{once:true})}
  au.playbackRate=au.defaultPlaybackRate=rate;$('msg').textContent='';
- au.play().catch(e=>{if(e.name=='AbortError')return;$('msg').textContent=e.name=='NotAllowedError'?'请再点一次播放':'这一段没有加载出来，请检查网络后再点一次'});
+ au.play().catch(e=>{if(e.name=='AbortError')return;$('msg').textContent=e.name=='NotAllowedError'?'请再点一次播放':'这一段没有加载出来。请连上网，回首页点「全部下载到手机」'});
  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:tale?T().t:S[cur].zh,artist:'格拉纳达全城语音导览'})}catch{}
  ahead()}
-function go(i,x=false,at=0){if(i<0||i>=S.length)return;const k=key();cur=i;tale=x&&S[i].s!=null;if(quiet){keep();page=='stop'?(stop(),scrollTo(0,0)):nav('stop');return}if(key()!=k)au.pause();view='';keep();sc=line=-9;play(at);page=='play'?(frame(),bar()):nav('play')}
+function go(i,x=false,at){if(i<0||i>=S.length)return;const k=key();cur=i;tale=x&&S[i].s!=null;if(quiet){keep();page=='stop'?(stop(),scrollTo(0,0)):nav('stop');return}if(key()!=k)au.pause();view='';keep();sc=line=-9;const p=at==null?left():0;play(at??(p&&p-2));if(p)$('msg').textContent=`从 ${mm(p)} 接着讲。想从头听，把进度条拉到最左边。`;page=='play'?(frame(),bar()):nav('play')}
 // 放映：图跟着讲解换，字幕跟着声音走
-let sc=-9,flip=0,lock=null,line=-9;const ended=()=>au.ended&&au.dataset.k==key();
+let saved=0,sc=-9,flip=0,lock=null,line=-9;const ended=()=>au.ended&&au.dataset.k==key();
 const storyBtn=()=>{const s=S[cur],x=!tale&&s.s!=null&&XT[s.s];return x?`<button class="st" data-x="${cur}">听故事：${esc(x.t)}<small>${esc(x.kind)}　${mm(x.a.dur)}</small></button>`:''};
 function frame(){if($('story').hidden)return;const t=T(),now=au.dataset.k==key()?au.currentTime:0,A=t.a.scenes;let i=A.length-1;while(i>0&&A[i].t>now+.05)i--;
  const id=key()+i;if(id!==sc){sc=id;const c=A[i],n=$('p'+(flip^=1)),o=$('p'+(flip^1)),d=Math.max(8,(A[i+1]?.t??t.a.dur)-c.t+1.5);n.classList.remove('mv');n.src=c.f;n.alt=c.cap;n.style.objectPosition=n.style.transformOrigin=c.x+'% '+c.y+'%';n.style.setProperty('--d',d+'s');void n.offsetWidth;n.classList.add('mv','on');o.classList.remove('on');$('cap').textContent=c.cap;if(A[i+1])new Image().src=A[i+1].f}
  if(ended())return;const C=t.a.cues;let k=C.length-1;while(k>0&&C[k][0]>now+.05)k--;if(k!==line){line=k;$('sub').className='';$('sub').innerHTML=`<div>${esc(C[k][1])}</div>`+(k==C.length-1?storyBtn():'')}}
-function end(){if($('story').hidden)return;const n=S[cur+1];line=-9;$('sub').className='end';
- $('sub').innerHTML=storyBtn()+(n?`<h2 style="margin-top:12px">下一站：${cur+1}　${esc(n.zh)}</h2><p>${esc(n.where)}</p><button data-n="1">到了，开始听</button>`:'<h2 style="margin-top:12px">全部讲完了</h2><p>谢谢您一路听到这里。</p><button data-t="home">回首页</button>')}
+function end(){if($('story').hidden)return;const n=S[cur+1],m=S.filter(s=>!st.done[s.id]).length;line=-9;$('sub').className='end';
+ $('sub').innerHTML=storyBtn()+(tale&&!st.done[S[cur].id]?`<button class="st" data-i="${cur}">听这一站的主线<small>${mm(S[cur].a.dur)}</small></button>`:'')+(n?`<h2 style="margin-top:12px">下一站：${cur+1}　${esc(n.zh)}</h2><p>${esc(n.where)}</p><button data-n="1">到了，开始听</button>`:`<h2 style="margin-top:12px">主线到这里结束</h2><p>${m?`还有 ${m} 站没听，在一览里随时可以点。`:'谢谢您一路听到这里。'}</p><button data-t="${m?'list':'home'}">${m?'看一览':'回首页'}</button>`)+'<button class="re" data-re="1">再听一次</button>'}
 async function awake(o){try{if(o&&!lock)lock=await navigator.wakeLock?.request('screen');else if(!o&&lock){await lock.release();lock=null}}catch{lock=null}}
 au.addEventListener('play',()=>awake(1));au.addEventListener('pause',()=>awake(0));au.addEventListener('seeked',()=>{sc=line=-9;frame()});
 document.addEventListener('visibilitychange',()=>{lock=null;if(!document.hidden&&!au.paused)awake(1)});
@@ -253,19 +259,20 @@ async function boot(){try{box=await caches.open('gra-files')}catch{}
  state()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-i],[data-v],[data-c],[data-n],[data-x],[data-t],[data-s],[data-go],[data-ch],[data-many],[data-alh],button');if(!t||t.closest('#svg')&&typeof moved!='undefined'&&moved)return;const d=t.dataset,I=t.id;
  if(d.t)nav(d.t);else if(d.v){follow=false;mapView(d.v)}else if(d.many){follow=false;view='';fit(d.many.split(','),.35)}else if(d.alh){location.href='../alhambra-guide/'}else if(I=='zi'||I=='zo'){follow=false;zoom(I=='zi'?.6:1.6)}else if(d.x)go(+d.x,true);else if(d.i)go(+d.i);else if(d.n)go(cur+1);
- else if(d.go){const n=S.filter(s=>st.done[s.id]).length;if(d.go=='0'||n>=S.length)go(0);else if(au.dataset.k==key()&&!ended()){play();nav('play')}else go(cur,tale)}
+ else if(d.go){const u=nextUp();if(quiet)go(d.go=='0'?0:cur);else if(!u)go(0);else if(u.re&&au.dataset.k==key()&&!ended()){play();nav('play')}else go(u.i,u.x)}
+ else if(d.re)go(cur,tale,0);
  else if(d.c)go(cur,t.parentNode.dataset.w=='1',(t.parentNode.dataset.w=='1'?XT[S[cur].s]:S[cur]).a.cues[d.c][0]);
  else if(d.s){seg=+d.s;list();scrollTo(0,0)}else if(d.ch){seg=0;page=='list'?0:(SY.list=0,nav('list'));setTimeout(()=>$('ch'+d.ch)?.scrollIntoView(),60)}
- else if(I=='pp'||I=='mp'){on()?au.pause():ended()?play(0):play()}else if(I=='mt')nav('play');else if(I=='x'||I=='bk')nav(from);else if(I=='more')nav('stop');
+ else if(I=='pp'||I=='mp'){on()?au.pause():ended()?play(0):play()}else if(I=='mt')nav('play');else if(I=='x'||I=='bk')back();else if(I=='more')nav('stop');
  else if(I=='nxt')go(cur+1);else if(I=='prev')go(tale?cur:cur-1);else if(I=='b15'){au.currentTime=Math.max(0,au.currentTime-15)}
  else if(I=='spd'){rate={1:1.2,1.2:1.5,1.5:.9,.9:1}[rate]||1;au.playbackRate=rate;keep();bar()}else if(I=='gps')gps();else if(I=='save')all();
- else if(I=='reset'){au.pause();au.dataset.k='';st={done:{}};cur=0;tale=false;try{localStorage.setItem('gra2','{}')}catch{}paint();scrollTo(0,0)}});
+ else if(I=='reset'){au.pause();au.dataset.k='';st={done:{},pos:{}};cur=0;tale=false;try{localStorage.setItem('gra2','{}')}catch{}paint();scrollTo(0,0)}});
 $('svg').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('seek').addEventListener('input',e=>{const t=e.target.value/1000*T().a.dur;au.dataset.k==key()?au.currentTime=t:play(t)});
-au.addEventListener('timeupdate',()=>{if(au.dataset.k!=key())return;const c=T().a.cues,t=au.currentTime;let i=c.length-1;while(i>0&&c[i][0]>t+.05)i--;$('seek').value=t/T().a.dur*1000;bar();frame();
+au.addEventListener('timeupdate',()=>{if(au.dataset.k!=key())return;const c=T().a.cues,t=au.currentTime;let i=c.length-1;st.pos[doneKey()]=t;if(Math.abs(t-saved)>3){saved=t;keep()}while(i>0&&c[i][0]>t+.05)i--;$('seek').value=t/T().a.dur*1000;bar();frame();
  if(page=='stop'){const w=$('v-stop').querySelector(`[data-w="${+tale}"]`);if(w&&!w.children[i]?.classList.contains('now')){for(const x of $('v-stop').querySelectorAll('.now'))x.classList.remove('now');w.children[i]?.classList.add('now')}}});
-for(const x of['play','pause'])au.addEventListener(x,bar);
-au.addEventListener('ended',()=>{st.done[doneKey()]=1;keep();if(page!='play')paint();end();bar()});
+for(const x of['play','pause'])au.addEventListener(x,()=>{keep();bar()});
+au.addEventListener('ended',()=>{st.done[doneKey()]=1;delete st.pos[doneKey()];keep();if(page!='play')paint();end();bar()});
 new ResizeObserver(()=>{if(page=='map')mapSize()}).observe($('v-map'));
 addEventListener('hashchange',route);if(/play|stop/.test(location.hash))history.replaceState(0,'','#home');route();boot();
 }</script></body></html>
